@@ -168,9 +168,5 @@ test("unsupported websocket endpoint protocol logs an error and does not connect
   assert.deepEqual(consoleLog, [
     "Unsupported WebSocket endpoint protocol: ftp:",
   ]);
-  assert.equal(domEntries.length, 1, "should append one #log entry");
-  assert.match(
-    domEntries[0],
-    /^\[.+\] Unsupported WebSocket endpoint protocol: ftp:$/,
-  );
+  assert.deepEqual(domEntries, ["Unsupported WebSocket endpoint protocol: ftp:"]);
 });
