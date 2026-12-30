@@ -157,3 +157,16 @@ test("writeLog appends received message to the DOM #log div", () => {
     "should include received data in #log",
   );
 });
+
+test("unsupported websocket endpoint protocol logs an error and does not connect", () => {
+  const { events, getWs, consoleLog, domEntries } = runClient(
+    renderContent({ websocketEndpoint: "ftp://socket.example.test/ws" }),
+  );
+  events.DOMContentLoaded();
+
+  assert.equal(getWs(), null, "should not create a WebSocket");
+  assert.deepEqual(consoleLog, [
+    "Unsupported WebSocket endpoint protocol: ftp:",
+  ]);
+  assert.deepEqual(domEntries, ["Unsupported WebSocket endpoint protocol: ftp:"]);
+});
