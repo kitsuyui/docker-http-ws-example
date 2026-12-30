@@ -8,7 +8,7 @@ I used this to test if a HTTPS -> HTTP proxy works with WebSocket connections.
 ## Disclaimer
 
 - This is a simple example and not intended for production use.
-- The server is not secure and does not handle errors properly.
+- The server is not secure (see [Security model](#security-model)), and its error handling is minimal: request, WebSocket and server errors are logged to stderr, and a server error stops the process.
 - The server is not optimized for performance.
 
 ## Security model
